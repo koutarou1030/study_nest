@@ -1,24 +1,102 @@
-# README
+# StudyNest
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## アプリ概要
 
-Things you may want to cover:
+StudyNestは学習内容を記録し、学習時間を可視化する学習記録アプリです。
 
-* Ruby version
+学習を継続するためには日々の記録が重要だと考え、学習履歴を管理できるサービスとして開発しました。
 
-* System dependencies
+---
 
-* Configuration
+## 使用技術
 
-* Database creation
+* Ruby 3.4
+* Ruby on Rails 7.2
+* PostgreSQL
+* Devise
+* Git
+* GitHub
 
-* Database initialization
+---
 
-* How to run the test suite
+## 主な機能
 
-* Services (job queues, cache servers, search engines, etc.)
+### 認証機能
 
-* Deployment instructions
+* ユーザー登録
+* ログイン
+* ログアウト
 
-* ...
+### 学習記録機能
+
+* 学習記録作成
+* 学習記録一覧表示
+* 学習記録編集
+* 学習記録削除
+
+### 集計機能
+
+* 学習時間合計表示
+
+---
+
+## テーブル設計
+
+### users
+
+| Column             | Type   |
+| ------------------ | ------ |
+| id                 | bigint |
+| email              | string |
+| encrypted_password | string |
+
+### study_logs
+
+| Column     | Type    |
+| ---------- | ------- |
+| id         | bigint  |
+| title      | string  |
+| content    | text    |
+| study_time | integer |
+| studied_on | date    |
+| user_id    | bigint  |
+
+---
+
+## ER図
+
+User
+
+↓
+
+has_many
+
+↓
+
+StudyLog
+
+StudyLog
+
+↓
+
+belongs_to
+
+↓
+
+User
+
+---
+
+## 今後の実装予定
+
+* ゲストログイン機能
+* 検索機能
+* Bootstrap導入
+* レスポンシブ対応
+* Renderデプロイ
+
+---
+
+## 作成者
+
+koutarou1030
