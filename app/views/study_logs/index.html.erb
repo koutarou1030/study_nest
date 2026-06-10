@@ -1,0 +1,45 @@
+<h1>学習記録一覧</h1>
+
+<h2>
+  学習時間合計：
+  <%= @total_study_time %>時間
+</h2>
+
+<%= link_to "学習記録を追加", new_study_log_path %>
+
+<hr>
+
+<% @study_logs.each do |study_log| %>
+
+  <h2><%= study_log.title %></h2>
+
+  <p>
+    学習時間：
+    <%= study_log.study_time %>時間
+  </p>
+
+  <p>
+    学習日：
+    <%= study_log.studied_on %>
+  </p>
+
+  <p>
+    内容：
+    <%= study_log.content %>
+  </p>
+
+  <%= link_to "編集",
+      edit_study_log_path(study_log) %>
+
+  |
+
+  <%= link_to "削除",
+      study_log_path(study_log),
+      data: {
+        turbo_method: :delete,
+        turbo_confirm: "本当に削除しますか？"
+      } %>
+
+  <hr>
+
+<% end %>

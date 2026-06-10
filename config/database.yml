@@ -1,0 +1,25 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: study_nest_development
+  username: postgres
+  password: itabe1030
+  host: localhost
+
+test:
+  <<: *default
+  database: study_nest_test
+  username: postgres
+  password: itabe1030
+  host: localhost
+
+production:
+  <<: *default
+  database: study_nest_production
+  username: study_nest
+  password: <%= ENV["STUDY_NEST_DATABASE_PASSWORD"] %>
+  

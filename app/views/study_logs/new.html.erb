@@ -1,0 +1,35 @@
+<h1>学習記録を追加</h1>
+
+<%= form_with model: @study_log do |f| %>
+
+  <div>
+    <%= f.label :title, "タイトル" %><br>
+    <%= f.text_field :title %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :content, "内容" %><br>
+    <%= f.text_area :content %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :study_time, "学習時間" %><br>
+    <%= f.number_field :study_time %>
+  </div>
+
+  <br>
+
+  <div>
+    <%= f.label :studied_on, "学習日" %><br>
+    <%= f.date_field :studied_on %>
+  </div>
+
+  <br>
+
+  <%= f.submit "保存" %>
+
+<% end %>
