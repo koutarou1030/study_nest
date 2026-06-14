@@ -1,35 +1,70 @@
-<h1>学習記録を追加</h1>
+<div class="container mt-5">
 
-<%= form_with model: @study_log do |f| %>
+  <div class="card shadow">
 
-  <div>
-    <%= f.label :title, "タイトル" %><br>
-    <%= f.text_field :title %>
+    <div class="card-body">
+
+      <h1 class="mb-4 text-center">
+        学習記録を追加
+      </h1>
+
+      <%= form_with model: @study_log do |f| %>
+
+        <div class="mb-3">
+          <%= f.label :title,
+              "タイトル",
+              class: "form-label" %>
+
+          <%= f.text_field :title,
+              class: "form-control",
+              placeholder: "学習内容を入力" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :content,
+              "内容",
+              class: "form-label" %>
+
+          <%= f.text_area :content,
+              class: "form-control",
+              rows: 5,
+              placeholder: "学習内容の詳細を入力" %>
+        </div>
+
+        <div class="mb-3">
+          <%= f.label :study_time,
+              "学習時間",
+              class: "form-label" %>
+
+          <%= f.number_field :study_time,
+              class: "form-control",
+              placeholder: "例：3" %>
+        </div>
+
+        <div class="mb-4">
+          <%= f.label :studied_on,
+              "学習日",
+              class: "form-label" %>
+
+          <%= f.date_field :studied_on,
+              class: "form-control" %>
+        </div>
+
+        <div class="d-grid">
+          <%= f.submit "保存",
+              class: "btn btn-primary btn-lg" %>
+        </div>
+
+      <% end %>
+
+      <hr>
+
+      <%= link_to "一覧へ戻る",
+          study_logs_path,
+          class: "btn btn-secondary" %>
+
+    </div>
+
   </div>
 
-  <br>
-
-  <div>
-    <%= f.label :content, "内容" %><br>
-    <%= f.text_area :content %>
-  </div>
-
-  <br>
-
-  <div>
-    <%= f.label :study_time, "学習時間" %><br>
-    <%= f.number_field :study_time %>
-  </div>
-
-  <br>
-
-  <div>
-    <%= f.label :studied_on, "学習日" %><br>
-    <%= f.date_field :studied_on %>
-  </div>
-
-  <br>
-
-  <%= f.submit "保存" %>
-
-<% end %>
+</div>

@@ -1,59 +1,89 @@
-<h1>学習記録一覧</h1>
+<div class="container mt-5">
 
-<%= form_with url: study_logs_path,
-              method: :get,
-              local: true do |f| %>
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>学習記録一覧</h1>
 
-  <%= f.text_field :keyword,
-      value: params[:keyword],
-      placeholder: "タイトル検索" %>
+    <%= link_to "学習記録を追加",
+        new_study_log_path,
+        class: "btn btn-primary" %>
+  </div>
 
-  <%= f.submit "検索" %>
+  <div class="card mb-4">
+    <div class="card-body">
 
-<% end %>
+      <%= form_with url: study_logs_path,
+                    method: :get,
+                    local: true do |f| %>
 
-<br>
+        <div class="row">
 
-<h2>
-  学習時間合計：
-  <%= @total_study_time %>時間
-</h2>
+          <div class="col-md-10">
+            <%= f.text_field :keyword,
+                value: params[:keyword],
+                placeholder: "タイトル検索",
+                class: "form-control" %>
+          </div>
 
-<%= link_to "学習記録を追加", new_study_log_path %>
+          <div class="col-md-2">
+            <%= f.submit "検索",
+                class: "btn btn-success w-100" %>
+          </div>
 
-<hr>
+        </div>
 
-<% @study_logs.each do |study_log| %>
+      <% end %>
 
-  <h2><%= study_log.title %></h2>
+    </div>
+  </div>
 
-  <p>
-    学習時間：
-    <%= study_log.study_time %>時間
-  </p>
+  <div class="alert alert-info">
+    学習時間合計：
+    <strong>
+      <%= @total_study_time %>時間
+    </strong>
+  </div>
 
-  <p>
-    学習日：
-    <%= study_log.studied_on %>
-  </p>
+  <% @study_logs.each do |study_log| %>
 
-  <p>
-    内容：
-    <%= study_log.content %>
-  </p>
+    <div class="card mb-4 shadow-sm">
 
-  <%= link_to "編集",
-      edit_study_log_path(study_log) %>
+      <div class="card-body">
 
-  |
+        <h3 class="card-title">
+          <%= study_log.title %>
+        </h3>
 
-  <%= link_to "削除",
-      study_log_path(study_log),
-      data: {
-        turbo_method: :delete,
-        turbo_confirm: "本当に削除しますか？"
-      } %>
+        <p>
+          <strong>学習時間：</strong>
+          <%= study_log.study_time %>時間
+        </p>
 
-  <hr>
+        <p>
+          <strong>学習日：</strong>
+          <%= study_log.studied_on %>
+        </p>
 
-<% end %>
+        <p>
+          <strong>内容：</strong>
+          <%= study_log.content %>
+        </p>
+
+        <%= link_to "編集",
+            edit_study_log_path(study_log),
+            class: "btn btn-warning" %>
+
+        <%= link_to "削除",
+            study_log_path(study_log),
+            class: "btn btn-danger",
+            data: {
+              turbo_method: :delete,
+              turbo_confirm: "本当に削除しますか？"
+            } %>
+
+      </div>
+
+    </div>
+
+  <% end %>
+
+</div>
