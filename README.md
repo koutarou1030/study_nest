@@ -100,3 +100,35 @@ User
 ## 作成者
 
 koutarou1030
+
+## ER図
+
+## ER図
+
+```text
++----------------------+
+|        users         |
++----------------------+
+| id                   |
+| email                |
+| encrypted_password   |
+| created_at           |
+| updated_at           |
++----------------------+
+           |
+           | 1
+           |
+           | N
++----------------------+
+|     study_logs       |
++----------------------+
+| id                   |
+| title                |
+| content              |
+| study_time           |
+| studied_on           |
+| user_id              |
+| created_at           |
+| updated_at           |
++----------------------+
+```

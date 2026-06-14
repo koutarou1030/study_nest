@@ -1,11 +1,21 @@
 Rails.application.routes.draw do
-  devise_for :users
+
+  devise_for :users,
+             controllers: {
+               sessions: "users/sessions"
+             }
+
+  devise_scope :user do
+    post "users/guest_sign_in",
+         to: "users/sessions#guest_sign_in"
+  end
 
   root "home#index"
 
   resources :study_logs
 
-  get "up" => "rails/health#show", as: :rails_health_check
+  get "up" => "rails/health#show",
+      as: :rails_health_check
 
   get "service-worker" => "rails/pwa#service_worker",
       as: :pwa_service_worker

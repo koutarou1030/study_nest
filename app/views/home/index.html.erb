@@ -1,45 +1,39 @@
-<div class="container mt-5">
+<h1>StudyNest</h1>
 
-  <div class="text-center">
+<p>
+  学習を記録して成長を見える化しよう！
+</p>
 
-    <h1 class="display-3">
-      StudyNest
-    </h1>
+<% if user_signed_in? %>
 
-    <p class="lead">
-      学習を記録して成長を見える化しよう！
-    </p>
+  <p>
+    ログイン中：
+    <%= current_user.email %>
+  </p>
 
-    <% if user_signed_in? %>
+  <%= link_to "学習記録一覧",
+      study_logs_path %>
 
-      <div class="alert alert-success">
-        ログイン中：
-        <%= current_user.email %>
-      </div>
+  <br><br>
 
-      <%= link_to "学習記録一覧",
-          study_logs_path,
-          class: "btn btn-primary btn-lg" %>
+  <%= button_to "ログアウト",
+      destroy_user_session_path,
+      method: :delete %>
 
-      <br><br>
+<% else %>
 
-      <%= button_to "ログアウト",
-          destroy_user_session_path,
-          method: :delete,
-          class: "btn btn-danger" %>
+  <%= link_to "新規登録",
+      new_user_registration_path %>
 
-    <% else %>
+  <br><br>
 
-      <%= link_to "新規登録",
-          new_user_registration_path,
-          class: "btn btn-success btn-lg" %>
+  <%= link_to "ログイン",
+      new_user_session_path %>
 
-      <%= link_to "ログイン",
-          new_user_session_path,
-          class: "btn btn-primary btn-lg" %>
+  <br><br>
 
-    <% end %>
+  <%= button_to "ゲストログイン",
+      users_guest_sign_in_path,
+      method: :post %>
 
-  </div>
-
-</div>
+<% end %>

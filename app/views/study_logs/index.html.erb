@@ -1,5 +1,19 @@
 <h1>学習記録一覧</h1>
 
+<%= form_with url: study_logs_path,
+              method: :get,
+              local: true do |f| %>
+
+  <%= f.text_field :keyword,
+      value: params[:keyword],
+      placeholder: "タイトル検索" %>
+
+  <%= f.submit "検索" %>
+
+<% end %>
+
+<br>
+
 <h2>
   学習時間合計：
   <%= @total_study_time %>時間

@@ -2,11 +2,19 @@ class StudyLogsController < ApplicationController
   before_action :authenticate_user!
 
   def index
-    @study_logs = current_user.study_logs.order(created_at: :desc)
+  @study_logs = current_user.study_logs
 
-    @total_study_time =
-      current_user.study_logs.sum(:study_time)
+  if params[:keyword].present?
+    @study_logs =
+      @study_logs.where(
+        "title LIKE ?",
+        "%#{params[:keyword]}%"
+      )
   end
+
+  @total_study_time =
+    @study_logs.sum(:study_time)
+end
 
   def new
     @study_log = StudyLog.new
