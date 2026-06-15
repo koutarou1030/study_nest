@@ -21,4 +21,5 @@ production:
   primary:
     adapter: postgresql
     url: <%= ENV["DATABASE_URL"] %>
+    prepared_statements: false
     
