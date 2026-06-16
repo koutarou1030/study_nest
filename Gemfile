@@ -58,4 +58,6 @@ end
 
 gem "devise", "~> 5.0"
 
+gem "simple_calendar"
+
 # gem "bootstrap", "~> 5.3"

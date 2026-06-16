@@ -43,6 +43,28 @@
     </strong>
   </div>
 
+  <div class="card mb-4">
+  <div class="card-body">
+
+    <h2 class="mb-3">学習カレンダー</h2>
+
+    <%= month_calendar(events: @study_logs) do |date, study_logs| %>
+
+      <div>
+        <strong><%= date.day %></strong>
+      </div>
+
+      <% study_logs.each do |study_log| %>
+        <div class="small text-primary">
+          <%= study_log.title %>
+        </div>
+      <% end %>
+
+    <% end %>
+
+  </div>
+</div>
+
   <% @study_logs.each do |study_log| %>
 
     <div class="card mb-4 shadow-sm">
