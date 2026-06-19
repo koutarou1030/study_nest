@@ -65,6 +65,16 @@
   </div>
 </div>
 
+<div class="card mb-4">
+  <div class="card-body">
+
+    <h2 class="mb-3">学習時間グラフ</h2>
+
+    <%= line_chart @study_time_chart %>
+
+  </div>
+</div>
+
   <% @study_logs.each do |study_log| %>
 
     <div class="card mb-4 shadow-sm">

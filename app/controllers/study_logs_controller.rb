@@ -14,6 +14,10 @@ class StudyLogsController < ApplicationController
 
   @total_study_time =
     @study_logs.sum(:study_time)
+
+  @study_time_chart =
+    @study_logs.group_by_day(:studied_on)
+               .sum(:study_time)
 end
 
   def new
