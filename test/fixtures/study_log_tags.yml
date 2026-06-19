@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  study_log: one
+  tag: one
+
+two:
+  study_log: two
+  tag: two

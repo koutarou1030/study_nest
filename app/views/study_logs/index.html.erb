@@ -85,6 +85,20 @@
           <%= study_log.title %>
         </h3>
 
+        <p class="mb-2">
+
+<% study_log.tags.each do |tag| %>
+
+```
+<span class="badge bg-primary">
+  <%= tag.name %>
+</span>
+```
+
+<% end %>
+
+</p>
+
         <p>
           <strong>学習時間：</strong>
           <%= study_log.study_time %>時間

@@ -10,9 +10,18 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_06_06_094344) do
+ActiveRecord::Schema[7.2].define(version: 2026_06_19_172938) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "study_log_tags", force: :cascade do |t|
+    t.bigint "study_log_id", null: false
+    t.bigint "tag_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["study_log_id"], name: "index_study_log_tags_on_study_log_id"
+    t.index ["tag_id"], name: "index_study_log_tags_on_tag_id"
+  end
 
   create_table "study_logs", force: :cascade do |t|
     t.string "title"
@@ -23,6 +32,12 @@ ActiveRecord::Schema[7.2].define(version: 2026_06_06_094344) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["user_id"], name: "index_study_logs_on_user_id"
+  end
+
+  create_table "tags", force: :cascade do |t|
+    t.string "name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "users", force: :cascade do |t|
@@ -37,5 +52,7 @@ ActiveRecord::Schema[7.2].define(version: 2026_06_06_094344) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "study_log_tags", "study_logs"
+  add_foreign_key "study_log_tags", "tags"
   add_foreign_key "study_logs", "users"
 end

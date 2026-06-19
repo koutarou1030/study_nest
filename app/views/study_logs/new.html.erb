@@ -50,6 +50,21 @@
               class: "form-control" %>
         </div>
 
+        <div class="mb-4">
+  <label class="form-label">
+    タグ
+  </label>
+
+  <%= text_field_tag :tag_names,
+      nil,
+      class: "form-control",
+      placeholder: "例：Rails,Ruby,SQL" %>
+
+  <small class="text-muted">
+    カンマ(,)区切りで入力してください
+  </small>
+</div>
+
         <div class="d-grid">
           <%= f.submit "保存",
               class: "btn btn-primary btn-lg" %>
